@@ -20,7 +20,7 @@
   <form id="login" class="panel"><h3>مفتاح الفريق</h3><input type="password" id="k" autocomplete="current-password"><div class="row"><button class="btn sec" type="submit">عرض النتائج</button><span class="err" id="kErr"></span></div></form>
   <div id="out" hidden>
     <div class="hero"><div class="big" id="rTop">—</div><p><b>نسبة الشراء</b> («بالتأكيد» + «غالبًا» في السؤال 6)<br><span class="muted" id="rTopN"></span></p></div>
-    <div class="kpis"><div class="kpi"><b id="kN">0</b><span>رد من الزوار (الهدف 30)</span></div><div class="kpi"><b id="k8">—</b><span>يقبلون 8 ريالات فأكثر</span></div><div class="kpi"><b id="kGap">—</b><span>بلا تأمين يعوّضهم نقدًا</span></div><div class="kpi"><b id="kRisk">—</b><span>الخطر الأهم لديهم</span></div></div>
+    <div class="kpis"><div class="kpi"><b id="kN">0</b><span>رد من الزوار (الهدف 30)</span></div><div class="kpi"><b id="k8">—</b><span>يقبلون 9 ريالات فأكثر</span></div><div class="kpi"><b id="kGap">—</b><span>بلا تأمين يعوّضهم نقدًا</span></div><div class="kpi"><b id="kRisk">—</b><span>الخطر الأهم لديهم</span></div></div>
     <div class="panel"><h3>النص الجاهز للعرض والملخص</h3><div class="snip" id="snip">SURVEY = None</div>
       <div class="row"><button class="btn sec" id="copy" type="button">نسخ</button><button class="btn sec" id="csv" type="button">تنزيل CSV</button><button class="btn sec" id="ref" type="button">تحديث</button><span class="muted" id="msg"></span></div></div>
     <div class="panel"><h3>نية الشراء (س6)</h3><div id="d6"></div></div>
@@ -32,7 +32,7 @@
 </div></main>
 <script>
 {
-const Q6=["بالتأكيد","غالبًا","ربما","غالبًا لا","لا"],Q7=["لا أدفع","5 ريالات","8 ريالات","12 ريالًا","15 ريالًا","20 فأكثر"],Q8=["الحرّ","الازدحام","الإلغاء أو التأجيل"],SRC=["البرمجان","المكان","الرسائل","رابط"];
+const Q6=["بالتأكيد","غالبًا","ربما","غالبًا لا","لا"],Q7=["لا أدفع","5 ريالات","9 ريالات","12 ريالًا","15 ريالًا","20 فأكثر"],Q8=["الحرّ","الازدحام","الإلغاء أو التأجيل"],SRC=["البرمجان","المكان","الرسائل","رابط"];
 const DIMS=["وضوح المشكلة","القيمة للزائر","السلامة التأمينية","الجدوى التقنية","نموذج العمل","القابلية التنظيمية","قدرة الفريق"];
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pct=(a,b)=>b?Math.round(100*a/b)+"%":"—";
@@ -44,7 +44,7 @@ function render(){
   $("#rTop").textContent=pct(top,a6);$("#rTopN").textContent=n?`${top} من ${a6} مشاركًا`:"لا ردود بعد.";
   $("#kN").textContent=n;$("#k8").textContent=pct(c7[2]+c7[3]+c7[4]+c7[5],a7);$("#kGap").textContent=pct(c5[1]+c5[2],sum(c5));
   const mx=Math.max(...c8);$("#kRisk").textContent=n&&mx?Q8[c8.indexOf(mx)]:"—";
-  $("#snip").textContent=a6?`SURVEY = ("${pct(top,a6)}", "من ${a6} مشاركًا يشترون الحماية بـ 8 ريالات")`:"SURVEY = None";
+  $("#snip").textContent=a6?`SURVEY = ("${pct(top,a6)}", "من ${a6} مشاركًا يشترون الحماية بـ 9 ريالات")`:"SURVEY = None";
   bars($("#d6"),Q6,c6,a6,[0,1]);bars($("#d7"),Q7,c7,a7,[2,3,4,5]);bars($("#d8"),Q8,c8,sum(c8));bars($("#dSrc"),SRC.map(s=>"مصدر: "+s),c("src",SRC),n);
   const t10=VIS.map(r=>r.q10).filter(Boolean);$("#t10").innerHTML=t10.length?t10.map(t=>`<li>${esc(t)}</li>`).join(""):'<li class="muted">لا ملاحظات بعد.</li>';
   $("#mN").textContent=MEN.length?`(${MEN.length})`:"";
@@ -56,7 +56,7 @@ async function load(){
   $("#msg").textContent="";
   try{const r=await fetch((window.RIFADA_API||"")+"/api/results",{headers:{"x-key":KEY},cache:"no-store"});
     if(r.status===401){$("#kErr").textContent="المفتاح غير صحيح.";$("#login").hidden=false;$("#out").hidden=true;return}
-    const j=await r.json();if(!j.ok)throw 0;VIS=j.visitors||[];MEN=j.mentors||[];
+    const j=await r.json();if(!j.ok)throw 0;VIS=(j.visitors||[]).map(r=>({...r,q7:r.q7==="8 ريالات"?"9 ريالات":r.q7,q9:Array.isArray(r.q9)?r.q9.map(x=>x==="توصية المنظّم"?"توصية الجهة المنظِّمة":x):r.q9}));MEN=j.mentors||[];
     try{sessionStorage.setItem("rk",KEY)}catch{}
     $("#login").hidden=true;$("#out").hidden=false;render();$("#upd").textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar-SA-u-nu-latn",{hour:"2-digit",minute:"2-digit"})+" · يتحدث تلقائيًا كل دقيقة";
   }catch{$("#kErr").textContent="تعذّر الاتصال؛ حاول مرة أخرى.";$("#msg").textContent="تعذّر التحديث."}
