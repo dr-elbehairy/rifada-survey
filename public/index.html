@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استبيان رِفادة</title>
+<meta name="description" content="استبيان قصير لزوار الفعاليات حول حماية فورية بثمانية ريالات — فريق رِفادة، برمجان التأمين 2026">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+</head>
+<body>
+<header class="top pad"><div class="wrap">
+  <div class="brand"><i></i>برمجان التأمين 2026 · فريق رِفادة</div>
+  <h1 id="title">استبيان الزوار</h1>
+  <p id="lead">دقيقتان فقط · بلا اسم ولا رقم جوال · رأيك يساعدنا في تصميم حماية لزوار الفعاليات</p>
+  <nav class="tabs" aria-label="الأقسام"><a href="#visitor" data-v="visitor">الزوار</a><a href="#mentor" data-v="mentor">المرشدون</a></nav>
+</div></header>
+
+<main class="pad"><div class="wrap">
+  <section id="visitor">
+    <div id="vDone" class="done" hidden><b>شكرًا لك، وصل ردك</b><span>يمكنك إغلاق الصفحة، أو <a href="#visitor" id="vAgain">تسجيل رد جديد</a>.</span></div>
+    <form id="vForm" novalidate>
+      <div id="vA"></div>
+      <div class="concept"><h3>اقرأ هذا الوصف قبل السؤال 6</h3><p>«رِفادة» حماية تضيفها عند شراء تذكرة الفعالية بـ <strong>8 ريالات</strong>. إذا وصلت الحرارة في مكانك 45° لساعتين: <strong>300 ريال</strong>. إذا صار ازدحام خطر مؤكد رسميًا: <strong>1,000 ريال</strong>. إذا أُلغيت الفعالية أو تأجلت 6 ساعات: <strong>نصف قيمة التذكرة</strong>. المبلغ يصل محفظتك <strong>تلقائيًا خلال دقائق</strong>، بلا مطالبة ولا أوراق، وتصدرها شركة تأمين مرخّصة.</p></div>
+      <div id="vB"></div>
+      <fieldset class="q"><legend><b>10</b><span>ما الذي قد يمنعك من الشراء؟ أو أي ملاحظة<small>اختياري — لا تكتب اسمًا أو رقمًا</small></span></legend><textarea id="v10" maxlength="400"></textarea></fieldset>
+      <div class="hp" aria-hidden="true"><label>اتركه فارغًا<input type="text" id="vhp" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" id="vSave" type="submit">إرسال</button><div class="err" id="vErr" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="mentor" hidden>
+    <div id="mDone" class="done" hidden><b>شكرًا، وصلت ملاحظاتك</b><span>نقدّر وقتك ورأيك.</span></div>
+    <form id="mForm" novalidate>
+      <div id="mA"></div>
+      <fieldset class="q"><legend><b>3</b><span>قيّم الفكرة من 1 (ضعيف) إلى 5 (ممتاز)</span></legend><div id="rates" style="clear:both"></div></fieldset>
+      <fieldset class="q"><legend><b>4</b><span>ما أضعف افتراض يجب إغلاقه قبل العرض؟</span></legend><textarea id="m4" maxlength="500"></textarea></fieldset>
+      <fieldset class="q"><legend><b>5</b><span>ما الإجراء الواحد الذي توصي به الآن؟</span></legend><textarea id="m5" maxlength="500"></textarea></fieldset>
+      <div id="mB"></div>
+      <fieldset class="q"><legend><b>9</b><span>للفريق: الإجراء المتفق عليه، والمالك، والموعد<small>يملؤه الفريق</small></span></legend><input type="text" id="m9" maxlength="300"></fieldset>
+      <div class="hp" aria-hidden="true"><label>اتركه فارغًا<input type="text" id="mhp" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" id="mSave" type="submit">إرسال الملاحظات</button><div class="err" id="mErr" role="alert"></div>
+    </form>
+  </section>
+</div></main>
+<footer>نخبة حلول الأعمال × جامعة الملك سعود · لا تُجمع بيانات شخصية؛ الردود لأغراض البرمجان فقط وفق نظام حماية البيانات الشخصية</footer>
+
+<script>
+{
+const V1=[{id:"q1",n:"1",t:"أنت:",o:["مواطن","مقيم","زائر من خارج المملكة"]},{id:"q2",n:"2",t:"عمرك:",o:["أقل من 25","25–34","35–44","45 فأكثر"]},
+ {id:"q3",n:"3",t:"كم فعالية كبرى حضرت في آخر 12 شهرًا؟",s:"موسم، حفل، مباراة، حج أو عمرة",o:["لا شيء","1–2","3–5","6 فأكثر"]},
+ {id:"q4",n:"4",t:"هل تعرضت في فعالية لأيٍّ مما يلي؟",s:"اختر كل ما ينطبق",o:["حرّ شديد","ازدحام خانق","إلغاء أو تأجيل","لم يحدث"],multi:4},
+ {id:"q5",n:"5",t:"هل لديك اليوم تأمين يعوّضك نقدًا عن ذلك؟",o:["نعم","لا","لا أعرف"]}];
+const V2=[{id:"q6",n:"6",t:"لو عُرضت عليك هذه الحماية عند شراء التذكرة، هل تشتريها؟",key:1,o:["بالتأكيد","غالبًا","ربما","غالبًا لا","لا"]},
+ {id:"q7",n:"7",t:"ما أعلى سعر تدفعه لهذه الحماية في فعالية واحدة؟",o:["لا أدفع","5 ريالات","8 ريالات","12 ريالًا","15 ريالًا","20 فأكثر"]},
+ {id:"q8",n:"8",t:"أي خطر يهمك أكثر؟",o:["الحرّ","الازدحام","الإلغاء أو التأجيل"]},
+ {id:"q9",n:"9",t:"ما الذي يجعلك تثق بها أكثر؟",s:"حتى خيارين",o:["الصرف خلال دقائق","اسم شركة التأمين","مبالغ ثابتة معلنة","إشعار واضح بالعربية","توصية المنظّم"],multi:2}];
+const M1=[{id:"st",n:"1",t:"المحطة أو الجلسة",o:["الأولى (الخميس 17:25)","الثانية (الجمعة 17:25)","الثالثة (السبت 10:30)","جولة تخصصية"]},{id:"sp",n:"2",t:"تخصصك",o:["التأمين","التقنية والبيانات","الأعمال","المنتج","ريادة الأعمال"]}];
+const M2=[{id:"similar",n:"6",t:"هل تعرف منتجًا مماثلًا (محليًا أو عالميًا)؟",o:["لا","نعم"]},{id:"trial",n:"7",t:"لو كنت مكتتبًا أو منظّمًا، هل تجرّب رِفادة في فعالية واحدة؟",o:["نعم","بشروط","لا"]},{id:"quote",n:"8",t:"هل تسمح بذكر ملاحظتك في العرض دون اسم؟",o:["نعم","لا"]}];
+const DIMS=["وضوح المشكلة وحاجة المستفيد","القيمة للزائر","السلامة التأمينية: العتبات والتسعير والتراكم","الجدوى التقنية: الرؤية الحاسوبية وقاعدة المصدرين","تماسك نموذج العمل والشركاء","القابلية التنظيمية (البيئة التجريبية)","قدرة الفريق على الاستمرار"];
+const $=s=>document.querySelector(s);
+const fs=q=>`<fieldset class="q" data-max="${q.multi||0}"><legend><b>${q.n}</b><span>${q.t}${q.key?'<span class="key">السؤال الأهم</span>':""}${q.s?`<small>${q.s}</small>`:""}</span></legend><div class="chips">${q.o.map(o=>`<label><input type="${q.multi?"checkbox":"radio"}" name="${q.id}" value="${o}"><span>${o}</span></label>`).join("")}</div></fieldset>`;
+$("#vA").innerHTML=V1.map(fs).join("");$("#vB").innerHTML=V2.map(fs).join("");$("#mA").innerHTML=M1.map(fs).join("");$("#mB").innerHTML=M2.map(fs).join("");
+$("#rates").innerHTML=DIMS.map((d,i)=>`<div class="rate"><span>${d}</span><div class="chips">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="r${i}" value="${v}"><span>${v}</span></label>`).join("")}</div></div>`).join("");
+document.addEventListener("change",e=>{const f=e.target.closest("fieldset[data-max]");const max=+(f?.dataset.max||0);if(max>1&&e.target.checked&&f.querySelectorAll("input:checked").length>max)e.target.checked=false});
+const pick=(form,id,multi)=>{const on=[...form.querySelectorAll(`input[name="${id}"]:checked`)].map(i=>i.value);return multi?on:(on[0]??null)};
+const src=(()=>{const s=new URLSearchParams(location.search).get("src");return ["البرمجان","المكان","الرسائل"].includes(s)?s:"رابط"})();
+
+const VIEWS=["visitor","mentor"];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):"visitor";VIEWS.forEach(x=>{$("#"+x).hidden=x!==v});
+  document.querySelectorAll(".tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  $("#title").textContent=v==="mentor"?"ملاحظات المرشدين":"استبيان الزوار";$("#lead").textContent=v==="mentor"?"دقيقتان في نهاية جلسة الإرشاد · رأيك يحدد خطوتنا التالية":"دقيقتان فقط · بلا اسم ولا رقم جوال · رأيك يساعدنا في تصميم حماية لزوار الفعاليات"}
+addEventListener("hashchange",route);route();
+
+async function send(body,btn,err){
+  err.textContent="";btn.disabled=true;
+  try{const r=await fetch((window.RIFADA_API||"")+"/api/submit",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||r.status);return true}
+  catch(e){err.textContent="تعذّر الإرسال؛ تحقق من الاتصال وحاول مرة أخرى.";return false}
+  finally{btn.disabled=false}
+}
+$("#vForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget;
+  if(!pick(f,"q6")){$("#vErr").textContent="فضلًا أجب عن السؤال 6 قبل الإرسال.";return}
+  const b={kind:"v",hp:$("#vhp").value,src,q1:pick(f,"q1"),q2:pick(f,"q2"),q3:pick(f,"q3"),q4:pick(f,"q4",1),q5:pick(f,"q5"),q6:pick(f,"q6"),q7:pick(f,"q7"),q8:pick(f,"q8"),q9:pick(f,"q9",1),q10:$("#v10").value.trim()};
+  if(await send(b,$("#vSave"),$("#vErr"))){f.reset();f.hidden=true;$("#vDone").hidden=false;scrollTo({top:0,behavior:"smooth"})}});
+$("#vAgain").addEventListener("click",()=>{$("#vForm").hidden=false;$("#vDone").hidden=true});
+$("#mForm").addEventListener("submit",async e=>{e.preventDefault();const f=e.currentTarget;
+  const rates=DIMS.map((_,i)=>+(pick(f,"r"+i)||0));if(!rates.some(Boolean)&&!$("#m4").value.trim()){$("#mErr").textContent="أضف تقييمًا واحدًا أو ملاحظة على الأقل.";return}
+  const b={kind:"m",hp:$("#mhp").value,st:pick(f,"st"),sp:pick(f,"sp"),rates,weak:$("#m4").value.trim(),action:$("#m5").value.trim(),similar:pick(f,"similar"),trial:pick(f,"trial"),quote:pick(f,"quote"),teamAction:$("#m9").value.trim()};
+  if(await send(b,$("#mSave"),$("#mErr"))){f.reset();f.hidden=true;$("#mDone").hidden=false;scrollTo({top:0,behavior:"smooth"})}});
+}
+</script>
+</body>
+</html>
